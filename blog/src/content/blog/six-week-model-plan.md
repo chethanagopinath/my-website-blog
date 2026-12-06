@@ -1,11 +1,11 @@
 ---
-title: 'Building an LLM router from scratch, part 0: the plan'
-description: 'A six-week plan to train, serve, and deploy open models, from one Hugging Face model to a smart LLM router on Baseten'
+title: 'How far can an LLM router go? Part 0: the plan'
+description: 'A six-week experiment to measure how much an LLM router can save, and how well it scales on Baseten'
 pubDate: 'Dec 06 2026'
 tags: ['AI', 'Inference', 'Career']
 ---
 
-For the next six weeks, I train, serve, and deploy open models. I start with one model on my laptop. I finish with a smart LLM router that runs on Baseten. This post is the outline. Each week, I publish one post with the results.
+I want to answer two questions. How much can an LLM router lower cost without a drop in quality? And how well does it scale when the traffic grows? For the next six weeks, I run experiments to find out, and I publish the results each week. This post is the plan.
 
 ### Why I am doing this
 
