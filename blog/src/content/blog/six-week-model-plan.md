@@ -1,5 +1,5 @@
 ---
-title: 'Building an LLM router from scratch'
+title: 'Building an LLM router from scratch, part 0: the plan'
 description: 'A six-week plan to train, serve, and deploy open models, from one Hugging Face model to a smart LLM router on Baseten'
 pubDate: 'Dec 06 2026'
 tags: ['AI', 'Inference', 'Career']
