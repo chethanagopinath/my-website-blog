@@ -74,6 +74,6 @@ Real systems often use the same pattern. A small, fast model does most of the wo
 
 ### What is next
 
-Next, I build a smart router. My own small model will rate how hard each prompt is, and then send it to the cheapest model that gives a good answer. I also want to serve the emotion model as an API and load test it, to learn what scale means in practice.
+Next, I will build a smart router. My own small model will rate how hard each prompt is. Then it will send the prompt to the cheapest model that gives a good answer. I will also serve the emotion model as an API and load test it, to learn what scale means in practice.
 
-I record all the results in the [repo](https://github.com/chethanagopinath/models).
+I will record all the results in the [repo](https://github.com/chethanagopinath/models). You can read the full plan in [part 0](/blog/six-week-model-plan/).
