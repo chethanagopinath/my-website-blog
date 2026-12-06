@@ -1,5 +1,5 @@
 ---
-title: 'What I learned testing my first Hugging Face model'
+title: 'Where a small classifier breaks: fixed labels, typed decisions, and LLMs'
 description: 'Running an emotion classifier, breaking it with sarcasm, and comparing classifiers, typed decision models and LLMs'
 pubDate: 'Dec 05 2026'
 tags: ['AI', 'Python']
