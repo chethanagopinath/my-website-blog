@@ -33,6 +33,10 @@ My own model selects the route. I train it to rate the difficulty of a prompt in
 
 The project answers one question. When is "plan with a large model, do the work with a small model" better than "do all the work with the large model"? I measure the cost, the quality, and the latency of each route.
 
+### Why a small model is faster
+
+A model writes its answer one token at a time. This phase is called decode. For each token, the GPU must read all the weights of the model from memory, and that read is the slow part. A small model has far fewer weights to read, so each token comes faster and costs less. So the router does more than pick a cheaper price. It also sends easy prompts to the model that decodes faster. In week 6, I measure the time per token for a small and a large LLM on the same GPU, to see how big that difference is.
+
 ### The outline, week by week
 
 | Week | Topic | What I build |
