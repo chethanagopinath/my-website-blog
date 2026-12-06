@@ -2,6 +2,7 @@
 title: 'What I learned testing my first Hugging Face model'
 description: 'Running an emotion classifier, breaking it with sarcasm, and comparing classifiers, typed decision models and LLMs'
 pubDate: 'Dec 05 2026'
+heroImage: '/first-hugging-face-model-hero.png'
 ---
 
 I have been confused about what to study in AI. I don't want to do prompt engineering, and I am not interested in building frontier models. What I want to understand is how people build real apps on top of models, and how they run them at scale.
