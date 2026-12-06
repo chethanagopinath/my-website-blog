@@ -8,11 +8,11 @@ For the next six weeks, I train, serve, and deploy open models. I start with one
 
 ### Why I am doing this
 
-Most AI apps send every prompt to the largest and most expensive model. Many prompts are easy, so teams pay large-model prices for small-model work.
+The AI industry changes fast, and I am excited to watch it change. A large part of that change is inference, the work of running a trained model to answer requests. Companies like [Baseten](https://www.baseten.co) build platforms that run open models in production, fast and at low cost. The more I read about how they do it, the more curious I got.
 
-I am a backend engineer. I think about cost, latency, and scale every day. AI products have the same problems. I want to know what happens below the API call, not only how to call it.
+I am a backend engineer. I think about cost, latency, and scale every day. AI products have the same problems, at a larger size. For example, most AI apps send every prompt to the largest and most expensive model. Many prompts are easy, so teams pay large-model prices for small-model work.
 
-This plan makes me train, measure, and serve models myself. It also makes me show each result with numbers.
+I want to know what happens below the API call, not only how to call it. This plan makes me train, measure, and serve models myself. It also makes me show each result with numbers. In week 5, I deploy on Baseten with their open-source tool, Truss, so I learn their workflow from the inside.
 
 ### What I am building
 

@@ -4,9 +4,9 @@ description: 'Running an emotion classifier, breaking it with sarcasm, and compa
 pubDate: 'Dec 05 2026'
 ---
 
-I was not sure what to study in AI. I do not want to do prompt engineering, and I do not want to build frontier models. I want to know how people build real apps on top of models, and how they run those apps at scale.
+The AI industry changes every week, and I find it exciting to watch. New open models come out all the time. Teams build real apps on top of them, and companies like [Baseten](https://www.baseten.co) run those models at scale. I got curious about how all of it works below the API call.
 
-So I stopped reading and started a small repo: [models](https://github.com/chethanagopinath/models). Each experiment is small and runs alone. This post is about the first experiment.
+So I started a small repo to find out: [models](https://github.com/chethanagopinath/models). Each experiment is small and runs alone. This post is about the first experiment.
 
 ### The experiment
 
