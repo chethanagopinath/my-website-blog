@@ -44,6 +44,8 @@ The first run downloads the model, which is about 330 MB. After that, the model 
 
 The last two results teach the most. They show what a model really is.
 
+<img class="diagram" src="/diagrams/classifier-flow.svg" alt="The sentence Oh great, another Monday goes through the tokenizer and the emotion model. The seven emotion scores add up to 1, and joy wins with 0.92." />
+
 ### What I learned
 
 A model only knows its labels and its training data. It does not understand meaning the way people do. This model learned from about 20,000 labeled English sentences. Sarcasm needs tone and context, and the model never learned them.

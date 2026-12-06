@@ -13,7 +13,11 @@ The AI industry changes fast, and I am excited to watch it change. A large part 
 
 I am a backend engineer. I think about cost, latency, and scale every day. AI products have the same problems, at a larger size. For example, most AI apps send every prompt to the largest and most expensive model. Many prompts are easy, so teams pay large-model prices for small-model work.
 
-I want to know what happens below the API call, not only how to call it. This plan makes me train, measure, and serve models myself. It also makes me show each result with numbers. In week 5, I deploy on Baseten with their open-source tool, Truss, so I learn their workflow from the inside.
+I want to know what happens between sending a prompt and getting an answer back, not only how to call an API. Here is the path one prompt takes:
+
+<img class="diagram" src="/diagrams/prompt-lifecycle.svg" alt="A prompt goes through the API and queue, batching, and tokenizing, then runs on a GPU in two phases, prefill and decode, and streams back as text." />
+
+Each step on that path decides some of the cost and the speed. This plan makes me train, measure, and serve models myself. It also makes me show each result with numbers. In week 5, I deploy on Baseten with their open-source tool, Truss, so I learn their workflow from the inside.
 
 ### What I am building
 
@@ -24,6 +28,8 @@ The final project is a smart router. A router is a small model that sends each p
 3. Hard: the large LLM does the full task.
 
 My own model selects the route. I train it to rate the difficulty of a prompt in about 10 milliseconds.
+
+<img class="diagram" src="/diagrams/router-flow.svg" alt="A prompt goes to my difficulty predictor, which sends it to one of three routes: easy to a small LLM, plannable to a large LLM that plans and a small LLM that does the work, and hard to the large LLM." />
 
 The project answers one question. When is "plan with a large model, do the work with a small model" better than "do all the work with the large model"? I measure the cost, the quality, and the latency of each route.
 
