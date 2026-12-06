@@ -5,9 +5,9 @@ pubDate: 'Dec 05 2026'
 tags: ['AI', 'Python']
 ---
 
-The AI industry changes every week, and I find it exciting to watch. New open models come out all the time. Teams build real apps on top of them, and companies like [Baseten](https://www.baseten.co) run those models at scale. I got curious about how all of it works below the API call.
+How well does a small, open model understand how people feel? I wanted to find out with the kind of sentences people really type, including sarcasm and mixed feelings.
 
-So I started a small repo to find out: [models](https://github.com/chethanagopinath/models). Each experiment is small and runs alone. This post is about the first experiment.
+This is the first experiment in my [models](https://github.com/chethanagopinath/models) repo. Each experiment in the repo is small and runs alone.
 
 ### The experiment
 
