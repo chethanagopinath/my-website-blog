@@ -2,6 +2,7 @@
 title: 'What I am building in the next six weeks, and why'
 description: 'A six-week plan to train, serve, and deploy open models, from one Hugging Face model to a smart LLM router on Baseten'
 pubDate: 'Dec 06 2026'
+tags: ['AI', 'Inference', 'Career']
 ---
 
 For the next six weeks, I train, serve, and deploy open models. I start with one model on my laptop. I finish with a smart LLM router that runs on Baseten. This post is the outline. Each week, I publish one post with the results.

@@ -2,6 +2,7 @@
 title: 'Reducing manual mind tasks with code'
 description: 'Reducing manual mind tasks with code to reduce human error'
 pubDate: 'Nov 17 2023'
+tags: ['Python', 'Backend']
 heroImage: '/coding-hero-image-blg-1.jpg'
 ---
 

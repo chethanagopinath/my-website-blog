@@ -2,6 +2,7 @@
 title: 'Tech communities'
 description: 'Getting here and the power of communities in tech'
 pubDate: 'Mar 18 2024'
+tags: ['Community', 'Career']
 heroImage: '/PyCascades2023-Badge.jpg'
 ---
 

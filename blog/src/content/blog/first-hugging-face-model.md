@@ -2,6 +2,7 @@
 title: 'What I learned testing my first Hugging Face model'
 description: 'Running an emotion classifier, breaking it with sarcasm, and comparing classifiers, typed decision models and LLMs'
 pubDate: 'Dec 05 2026'
+tags: ['AI', 'Python']
 ---
 
 The AI industry changes every week, and I find it exciting to watch. New open models come out all the time. Teams build real apps on top of them, and companies like [Baseten](https://www.baseten.co) run those models at scale. I got curious about how all of it works below the API call.
