@@ -5,59 +5,53 @@ pubDate: 'Dec 06 2026'
 tags: ['AI', 'Inference', 'Career']
 ---
 
-I want to answer two questions. How much can an LLM router lower cost without a drop in quality? And how well does it scale when the traffic grows? For the next six weeks, I will run experiments to find out, and I will publish the results each week. This post is the plan.
+I want to answer two questions. How much can an LLM router cut cost without hurting quality? And how well does it hold up when traffic grows? I'll spend the next six weeks running experiments to find out, and I'll share what I learn here each week. This post is the plan.
 
-### Why I am doing this
+### Why I'm doing this
 
-The AI industry changes fast, and I am excited to watch it change. A large part of that change is inference, the work of running a trained model to answer requests. Companies like [Baseten](https://www.baseten.co) build platforms that run open models in production, fast and at low cost. The more I read about how they do it, the more curious I got.
+The AI space is moving so fast, and it's been really fun to watch. A big part of that change is inference: actually running a trained model to answer requests. Companies like [Baseten](https://www.baseten.co) build platforms that run open models in production, fast and cheap. The more I read about how they do it, the more curious I got.
 
-I am a backend engineer. I think about cost, latency, and scale every day. AI products have the same problems, at a larger size. For example, most AI apps send every prompt to the largest and most expensive model. Many prompts are easy, so teams pay large-model prices for small-model work.
+As a backend engineer, I think about cost, latency and scale all the time. AI products have the same problems, just bigger. For example, a lot of AI apps send every prompt to the largest, most expensive model, even though many prompts are easy. That's paying big-model prices for small-model work.
 
-I want to know what happens between sending a prompt and getting an answer back, not only how to call an API. Here is the path one prompt takes:
+I want to understand what happens between sending a prompt and getting an answer back, not just how to call an API. Here's the path one prompt takes:
 
 <img class="diagram" src="/diagrams/prompt-lifecycle.svg" alt="A prompt goes through the API and queue, batching, and tokenizing, then runs on a GPU in two phases, prefill and decode, and streams back as text." />
 
-Each step on that path decides some of the cost and the speed. With this plan, I will train, measure, and serve models myself, and I will show each result with numbers. In week 5, I will deploy on Baseten with their open-source tool, Truss, so I can learn their workflow from the inside.
+Each step on that path adds some cost and some time. So instead of just reading about it, I'm going to train, measure and serve models myself, and share real numbers. In week 5, I'll deploy on Baseten with their open-source tool, Truss, so I get to learn their workflow hands-on.
 
-### What I am building
+### What I'm building
 
-The final project is a smart router. A router is a small model that sends each prompt to the cheapest model that gives a good answer. My router will have three routes:
+The end goal is a smart router: a small model that sends each prompt to the cheapest model that can still answer it well. It'll have three routes:
 
 1. Easy: a small LLM answers the prompt.
-2. Plannable: a large LLM writes a short plan. A small LLM does the work from the plan.
-3. Hard: the large LLM does the full task.
+2. Plannable: a large LLM writes a short plan, and a small LLM does the work.
+3. Hard: the large LLM does the whole thing.
 
-My own model will select the route. I will train it to rate the difficulty of a prompt in about 10 milliseconds.
+A model I train myself will pick the route. The goal is for it to rate how hard a prompt is in about 10 milliseconds.
 
 <img class="diagram" src="/diagrams/router-flow.svg" alt="A prompt goes to my difficulty predictor, which sends it to one of three routes: easy to a small LLM, plannable to a large LLM that plans and a small LLM that does the work, and hard to the large LLM." />
 
-The project will answer one question. When is "plan with a large model, do the work with a small model" better than "do all the work with the large model"? I will measure the cost, the quality, and the latency of each route.
+The question I'm most curious about: when does "plan with a big model, do the work with a small one" beat just using the big model for everything? I'll measure cost, quality and latency for each route to find out.
 
 ### Why a small model is faster
 
-A model writes its answer one token at a time. This phase is called decode. For each token, the GPU must read all the weights of the model from memory, and that read is the slow part. A small model has far fewer weights to read, so each token comes faster and costs less. So the router will do more than pick a cheaper price. It will also send easy prompts to the model that decodes faster. In week 6, I will measure the time per token for a small and a large LLM on the same GPU, to see how big that difference is.
+A model writes its answer one token at a time. This is called decode. For every token, the GPU has to read all of the model's weights from memory, and that read is the slow part. A small model has far fewer weights, so each token comes out faster and cheaper. So the router isn't just about price. It also sends easy prompts to the model that answers faster. In week 6, I'll measure how big that difference really is on the same GPU.
 
-### The outline, week by week
+### The plan, week by week
 
-| Week | Topic | What I will build |
-|------|-------|--------------|
-| 1 | Model types | I will compare four kinds of text classifiers on sentences that are hard to classify, such as sarcasm. |
-| 2 | Evals and labels | I will run about 2,000 prompts through a small, a medium, and a large LLM. Then I will label each prompt easy, plannable, or hard. |
-| 3 | Serving basics | I will put my first model API in a Docker container and load test it. |
-| 4 | Training | I will fine-tune a small model on my labels. This model will be the difficulty predictor. |
-| 5 | Deployment | I will deploy the difficulty predictor on Baseten with [Truss](https://github.com/basetenlabs/truss). |
-| 6 | The router | I will connect the predictor and the three routes, add a simple UI, and measure each route. |
+| Week | Topic | What I'll build |
+|------|-------|-----------------|
+| 1 | Model types | Compare four kinds of text classifiers on tricky sentences, like sarcasm. |
+| 2 | Evals and labels | Run about 2,000 prompts through a small, a medium and a large LLM, then label each one easy, plannable or hard. |
+| 3 | Serving basics | Put my first model API in a Docker container and load test it. |
+| 4 | Training | Fine-tune a small model on my labels. This becomes the difficulty predictor. |
+| 5 | Deployment | Deploy the difficulty predictor on Baseten with [Truss](https://github.com/basetenlabs/truss). |
+| 6 | The router | Connect everything, add a simple UI, and measure each route. |
 
-Some terms from the table:
+A few terms, in case they're new:
 
-- Fine-tune: train an existing model more, on your own data.
-- Load test: send many requests to a service at the same time to measure its speed.
-- Truss: an open-source tool from Baseten that packages a model and deploys it.
+- Fine-tune: train an existing model a bit more on your own data.
+- Load test: send lots of requests at once to see how a service holds up.
+- Truss: Baseten's open-source tool for packaging and deploying models.
 
-### How I work
-
-Each week has the same four parts. I learn one concept, build one experiment, commit the results, and write one post. All the code and results will go in my [models repo](https://github.com/chethanagopinath/models).
-
-I write these posts in plain English. I use the rules from [Simple English](https://github.com/AminBlg/SimpleEnglish), which come from ASD-STE100, the controlled English that aerospace uses for its manuals.
-
-If a week is late, I make the experiment smaller. I do not skip the post.
+Every week, I'll learn one concept, build one small experiment and write a short post about it. All the code and numbers will live in my [models repo](https://github.com/chethanagopinath/models). See you in part 1 👋🏼
