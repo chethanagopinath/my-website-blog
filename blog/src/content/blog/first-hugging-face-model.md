@@ -2,18 +2,17 @@
 title: 'What I learned testing my first Hugging Face model'
 description: 'Running an emotion classifier, breaking it with sarcasm, and comparing classifiers, typed decision models and LLMs'
 pubDate: 'Dec 05 2026'
-heroImage: '/first-hugging-face-model-hero.png'
 ---
 
-I have been confused about what to study in AI. I don't want to do prompt engineering, and I am not interested in building frontier models. What I want to understand is how people build real apps on top of models, and how they run them at scale.
+I was not sure what to study in AI. I do not want to do prompt engineering, and I do not want to build frontier models. I want to know how people build real apps on top of models, and how they run those apps at scale.
 
-So I stopped reading and started a small repo: [models](https://github.com/chethanagopinath/models). Each experiment is small and runs on its own. This post is about the first one.
+So I stopped reading and started a small repo: [models](https://github.com/chethanagopinath/models). Each experiment is small and runs alone. This post is about the first experiment.
 
 ### The experiment
 
-I picked an open emotion model from Hugging Face: `j-hartmann/emotion-english-distilroberta-base`. It reads a sentence and picks one of 7 emotions: anger, disgust, fear, joy, neutral, sadness or surprise.
+I selected an open emotion model from Hugging Face: `j-hartmann/emotion-english-distilroberta-base`. It reads a sentence and selects one of seven emotions: anger, disgust, fear, joy, neutral, sadness, or surprise.
 
-The code is tiny:
+The code is short:
 
 ```python
 from transformers import pipeline
@@ -30,48 +29,48 @@ while True:
         print(f"  {result['label']:<10} {result['score']:.2f}")
 ```
 
-The first run downloads the model (about 330 MB). After that it loads from a cache in a few seconds.
+The first run downloads the model, which is about 330 MB. After that, the model loads from a cache in a few seconds.
 
 ### The results
 
 | Input | Top result | What it tells me |
 |-------|-----------|------------------|
-| This is nice | joy 0.92 | Clear sentences are easy. |
+| This is nice | joy 0.92 | Clear sentences are easy for the model. |
 | ugh | disgust 0.53 | One word gives little context, so the scores spread out. |
-| Why is the world in a constantly changing state | surprise 0.58 | "Why" questions look like surprise. There is no label for curious or tired. |
-| Oh great, another Monday | joy 0.92 | Sarcasm fails. The model reads "great", not the tone. |
-| I got the job but I will miss my team | sadness 0.99 | Mixed feelings collapse into one label. |
+| Why is the world in a constantly changing state | surprise 0.58 | The model reads "why" questions as surprise. It has no label for curious or tired. |
+| Oh great, another Monday | joy 0.92 | Sarcasm fails. The model reads the word "great", not the tone. |
+| I got the job but I will miss my team | sadness 0.99 | Mixed feelings become one label. |
 
-The last two were my favourite. They show what a model really is.
+The last two results teach the most. They show what a model really is.
 
 ### What I learned
 
-**A model only knows its labels and its training data.** It does not understand meaning like people do. This model was fine-tuned on about 20,000 labeled English sentences. Sarcasm needs tone and context, and it never learned that.
+A model only knows its labels and its training data. It does not understand meaning the way people do. This model learned from about 20,000 labeled English sentences. Sarcasm needs tone and context, and the model never learned them.
 
-**Single-label models make emotions compete.** The scores always add up to 1, so joy and sadness fight and one wins. A multi-label model gives each emotion its own score, so both can be high.
+A single-label model makes the emotions compete. The scores always add up to 1, so joy and sadness compete and one of them wins. A multi-label model gives each emotion its own score, so both emotions can be high.
 
-**Non-English text breaks it.** The tokenizer cuts unknown words into small pieces and the model guesses. For other languages you need a multilingual model, like one built on XLM-RoBERTa.
+Text in other languages breaks the model. The tokenizer, the part that cuts text into pieces, cuts unknown words into small parts, and the model guesses. For other languages, you need a multilingual model, such as one built on XLM-RoBERTa.
 
 ### Three kinds of models
 
-While I was digging, I found a newer kind of model and it helped me see the bigger picture.
+During this work, I found a newer kind of model. It helped me see the larger picture.
 
 | | Fixed classifier | Typed decision model | LLM |
 |---|---|---|---|
 | Example | My emotion model | Laya, Jev | Claude, GPT |
-| Labels | Set at training time | Set by me in each request | No labels, writes any text |
+| Labels | Set during training | Set by me in each request | No labels. It writes any text |
 | Size | Small | Medium | Very large |
-| Speed and cost | Very fast, almost free | Fast, cheap | Slower, more expensive |
+| Speed and cost | Very fast, almost free | Fast, low cost | Slower, higher cost |
 | Reasoning | None | A little | Strong |
 
-[Laya](https://huggingface.co/convaiinnovations/laya) is an open typed decision model. You give it text plus questions like "How urgent is this? today, this week, later", and it returns probabilities in one fast pass. Jev is a similar hosted model from TypeSafe AI. An [early review of these models](https://arxiv.org/pdf/2609.32160) says the speed and cost gains are real, but the accuracy gains are not proven yet, and the probabilities need recalibration. So: test before you trust.
+[Laya](https://huggingface.co/convaiinnovations/laya) is an open typed decision model. You give it text and a question with options, such as "How urgent is this? Today, this week, or later". It gives a probability for each option in one fast pass. Jev is a similar hosted model from TypeSafe AI. An [early review of these models](https://arxiv.org/pdf/2609.32160) found that the speed and cost gains are real. It found no proof of an accuracy gain yet, and it found that the probabilities need calibration. So test these models before you trust them.
 
-LLMs are general because of scale. They learn from trillions of tokens, then get post-training to follow instructions. Small models still win when the job is narrow and the volume is high.
+LLMs are general because of scale. They learn from trillions of tokens. Then more training teaches them to follow instructions. Small models still win when the task is narrow and the volume is high.
 
-The pattern I keep seeing in real systems: a small, fast model handles most cases, and only the unsure ones go to an LLM or a person.
+Real systems often use the same pattern. A small, fast model does most of the work. Only the cases that the small model is not sure about go to an LLM or to a person.
 
-### What's next
+### What is next
 
-Next I want to build a small task prioritizer. Laya sorts tasks by urgency and impact, and anything it is unsure about goes to an LLM. I also want to serve the emotion model behind an API and load test it, to see what "scale" really means.
+Next, I build a smart router. My own small model will rate how hard each prompt is, and then send it to the cheapest model that gives a good answer. I also want to serve the emotion model as an API and load test it, to learn what scale means in practice.
 
-I'll keep logging results in the [repo](https://github.com/chethanagopinath/models).
+I record all the results in the [repo](https://github.com/chethanagopinath/models).
