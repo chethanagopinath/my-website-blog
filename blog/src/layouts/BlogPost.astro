@@ -7,7 +7,7 @@ import Footer from '../components/Footer.astro';
 
 type Props = CollectionEntry<'blog'>['data'];
 
-const { title, description, heroImage } = Astro.props;
+const { title, description, heroImage, tags = [] } = Astro.props;
 ---
 
 <html lang="en">
@@ -48,6 +48,24 @@ const { title, description, heroImage } = Astro.props;
 				margin-bottom: 0.5em;
 				color: rgb(var(--gray));
 			}
+			.tags {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 0.5em;
+				margin: 0 0 1em 0;
+			}
+			.tag {
+				font-size: 0.8em;
+				padding: 0.2em 0.7em;
+				border-radius: 999px;
+				background: rgb(var(--gray-light));
+				color: rgb(var(--gray-dark));
+				text-decoration: none;
+			}
+			.tag:hover {
+				color: var(--accent);
+			}
 			.last-updated-on {
 				font-style: italic;
 			}
@@ -74,6 +92,11 @@ const { title, description, heroImage } = Astro.props;
 							}
 						</div> -->
 						<h1>{title}</h1>
+						{tags.length > 0 && (
+							<p class="tags">
+								{tags.map((tag) => <a class="tag" href={`/blog/?tag=${encodeURIComponent(tag)}`}>{tag}</a>)}
+							</p>
+						)}
 						<hr />
 					</div>
 					<slot />

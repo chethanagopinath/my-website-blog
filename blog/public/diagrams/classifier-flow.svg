@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" font-family="Atkinson Hyperlegible, -apple-system, Helvetica, Arial, sans-serif">
+<title>How a single-label emotion classifier reads a sentence</title>
+<desc>A sarcastic sentence goes through the tokenizer and the model, which gives seven emotion scores that add up to 1. Joy wins with 0.92.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#7a849c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g fill="#f3f4f8" stroke="#c9cfdc"><rect x="40" y="40" width="190" height="56" rx="8"/><rect x="260" y="40" width="160" height="56" rx="8"/></g>
+<rect x="450" y="40" width="190" height="56" rx="8" fill="#e9ebff" stroke="#2337ff"/>
+<text x="135" y="63" text-anchor="middle" font-size="14" font-weight="600" fill="#222939">"Oh great, another</text>
+<text x="135" y="82" text-anchor="middle" font-size="14" font-weight="600" fill="#222939">Monday"</text>
+<text x="340" y="63" text-anchor="middle" font-size="14" font-weight="600" fill="#222939">Tokenizer</text>
+<text x="340" y="82" text-anchor="middle" font-size="12" fill="#60739f">Text into tokens</text>
+<text x="545" y="63" text-anchor="middle" font-size="14" font-weight="600" fill="#000d8a">Emotion model</text>
+<text x="545" y="82" text-anchor="middle" font-size="12" fill="#2337ff">DistilRoBERTa, 7 labels</text>
+<g stroke="#7a849c" stroke-width="1.5" fill="none"><line x1="230" y1="68" x2="256" y2="68" marker-end="url(#a)"/><line x1="420" y1="68" x2="446" y2="68" marker-end="url(#a)"/><path d="M545 96 V118 H340 V136" marker-end="url(#a)"/></g>
+<rect x="100" y="140" width="480" height="236" rx="12" fill="#ffffff" stroke="#c9cfdc"/>
+<text x="340" y="166" text-anchor="middle" font-size="14" font-weight="600" fill="#222939">Scores for all 7 emotions add up to 1</text>
+<g font-size="12" fill="#222939" text-anchor="end"><text x="210" y="197">joy</text><text x="210" y="221">neutral</text><text x="210" y="245">surprise</text><text x="210" y="269">sadness</text><text x="210" y="293">anger</text><text x="210" y="317">disgust</text><text x="210" y="341">fear</text></g>
+<rect x="222" y="186" width="276" height="14" rx="4" fill="#d85a30"/>
+<g fill="#c9cfdc"><rect x="222" y="210" width="12" height="14" rx="4"/><rect x="222" y="234" width="9" height="14" rx="4"/><rect x="222" y="258" width="3" height="14" rx="1.5"/><rect x="222" y="282" width="3" height="14" rx="1.5"/><rect x="222" y="306" width="3" height="14" rx="1.5"/><rect x="222" y="330" width="3" height="14" rx="1.5"/></g>
+<text x="506" y="197" font-size="12" font-weight="600" fill="#993c1d">0.92</text>
+<g font-size="12" fill="#60739f"><text x="242" y="221">0.04</text><text x="239" y="245">0.03</text><text x="233" y="269">tiny</text><text x="233" y="293">tiny</text><text x="233" y="317">tiny</text><text x="233" y="341">tiny</text></g>
+<text x="340" y="364" text-anchor="middle" font-size="12" fill="#60739f">The model reads the word "great", not the sarcasm</text>
+</svg>

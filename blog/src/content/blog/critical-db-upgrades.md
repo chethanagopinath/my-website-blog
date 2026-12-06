@@ -2,6 +2,7 @@
 title: 'Performing critical database upgrades'
 description: 'Learning to perform critical major version upgrades with less knowledge'
 pubDate: 'May 16 2024'
+tags: ['Backend', 'Databases']
 heroImage: '/aurora-rds-logo.png'
 ---
 

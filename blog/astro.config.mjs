@@ -3,8 +3,6 @@ import mdx from '@astrojs/mdx';
 import partytown from '@astrojs/partytown'
 import sitemap from '@astrojs/sitemap';
 
-import vercel from "@astrojs/vercel/serverless";
-
 // https://astro.build/config
 export default defineConfig({
   site: 'https://chethanagopinath.me',
@@ -17,6 +15,5 @@ export default defineConfig({
 			},
 		}),
   ],
-  output: "server",
-  adapter: vercel()
+  output: "static",
 });
